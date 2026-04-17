@@ -1,4 +1,4 @@
-import React from 'react';
+import type { CSSProperties } from 'react';
 import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core';
 import {
   DndContext,
@@ -16,52 +16,27 @@ import LyricBank from './components/LyricBank/LyricBank';
 import './styles/index.css';
 
 // Layout styles (inline for App-level shell; component styles use CSS modules)
-const appStyle: React.CSSProperties = {
+const appStyle: CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   height: '100%',
   overflow: 'hidden',
 };
 
-const topBarStyle: React.CSSProperties = {
-  height: '56px',
-  backgroundColor: '#1a1a2e',
-  display: 'flex',
-  alignItems: 'center',
-  padding: '0 16px',
-  flexShrink: 0,
-  color: '#ffffff',
-  fontSize: '1rem',
-  letterSpacing: '0.02em',
-};
-
-const mainAreaStyle: React.CSSProperties = {
+const mainAreaStyle: CSSProperties = {
   display: 'flex',
   flex: 1,
   overflow: 'hidden',
 };
 
-const whiteboardWrapperStyle: React.CSSProperties = {
+const whiteboardWrapperStyle: CSSProperties = {
   flex: 1,
   overflow: 'hidden',
   display: 'flex',
   flexDirection: 'column',
 };
 
-const lyricBankPlaceholderStyle: React.CSSProperties = {
-  width: '300px',
-  flexShrink: 0,
-  borderLeft: '1px solid #e0e0e0',
-  backgroundColor: '#fafafa',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  color: '#bbb',
-  fontSize: '0.9rem',
-  fontStyle: 'italic',
-};
-
-const dragOverlayStyle: React.CSSProperties = {
+const dragOverlayStyle: CSSProperties = {
   backgroundColor: '#e8f0fe',
   border: '1px solid #4a90e2',
   borderRadius: '3px',

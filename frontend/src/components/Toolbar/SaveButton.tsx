@@ -1,4 +1,3 @@
-import React from 'react';
 import { useAppStore } from '../../store/useAppStore';
 import styles from '../../styles/Toolbar.module.css';
 

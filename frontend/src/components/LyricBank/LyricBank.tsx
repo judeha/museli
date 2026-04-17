@@ -1,4 +1,3 @@
-import React from 'react';
 import { useAppStore, selectFilteredBank } from '../../store/useAppStore';
 import SearchBar from './SearchBar';
 import LyricBankToken from './LyricBankToken';

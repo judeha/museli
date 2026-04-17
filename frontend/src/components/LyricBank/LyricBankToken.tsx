@@ -1,4 +1,3 @@
-import React from 'react';
 import { useDraggable } from '@dnd-kit/core';
 import type { LyricToken } from '../../types';
 import styles from '../../styles/LyricBank.module.css';

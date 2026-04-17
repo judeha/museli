@@ -31,7 +31,6 @@ export default function WhiteboardToken({ token, isSelected, onSelect }: Whitebo
         style={style}
         className={`${styles.whiteboardToken} ${isSelected ? styles.whiteboardTokenSelected : ''}`}
         onClick={onSelect}
-        tabIndex={0}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             onSelect();
