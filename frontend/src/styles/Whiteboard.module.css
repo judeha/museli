@@ -1,0 +1,87 @@
+/* Whiteboard panel */
+.whiteboardPanel {
+  flex: 1;
+  height: 100%;
+  background-color: #ffffff;
+  overflow: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px;
+  outline: none;
+}
+
+/* Individual line row */
+.whiteboardLine {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  padding: 4px 8px;
+  min-height: 32px;
+  width: 100%;
+  border-radius: 4px;
+  transition: background-color 0.1s ease;
+}
+
+.whiteboardLineOver {
+  background-color: rgba(74, 144, 226, 0.06);
+}
+
+/* Token chip */
+.whiteboardToken {
+  cursor: grab;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 1rem;
+  color: #222;
+  user-select: none;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+  outline: none;
+  display: inline-block;
+}
+
+.whiteboardToken:hover {
+  background-color: #f0f0f0;
+  border-color: #ddd;
+}
+
+.whiteboardToken:focus-visible {
+  outline: 2px solid #4a90e2;
+  outline-offset: 1px;
+}
+
+/* Selected state */
+.whiteboardTokenSelected {
+  background-color: #e8f0fe;
+  border-color: #4a90e2;
+  outline: 2px solid #4a90e2;
+  outline-offset: 1px;
+}
+
+/* The " / " separator between tokens */
+.tokenSeparator {
+  color: #999;
+  padding: 0 4px;
+  user-select: none;
+  font-size: 1rem;
+  align-self: baseline;
+}
+
+/* Drop zone at bottom for adding new lines */
+.addLineDropZone {
+  width: 100%;
+  min-height: 48px;
+  flex: 1;
+  border-radius: 4px;
+  margin-top: 4px;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+  border: 2px dashed transparent;
+}
+
+.addLineDropZoneOver {
+  background-color: rgba(74, 144, 226, 0.08);
+  border-color: #4a90e2;
+}
