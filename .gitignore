@@ -1,0 +1,14 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+CLAUDE.MD
+.claude/
+venv/
+.venv/
+dist/
+.DS_Store
+*.egg-info/
+.pytest_cache/
+coverage/
+*.log
