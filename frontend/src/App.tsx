@@ -11,6 +11,8 @@ import { useState } from 'react';
 import type { LyricToken } from './types';
 import { useAppStore } from './store/useAppStore';
 import Whiteboard from './components/Whiteboard/Whiteboard';
+import Toolbar from './components/Toolbar/Toolbar';
+import LyricBank from './components/LyricBank/LyricBank';
 import './styles/index.css';
 
 // Layout styles (inline for App-level shell; component styles use CSS modules)
@@ -134,10 +136,8 @@ export default function App() {
   return (
     <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
       <div style={appStyle}>
-        {/* Top bar — Toolbar placeholder (Agent 4 will build the real Toolbar) */}
-        <div style={topBarStyle}>
-          <span>museli</span>
-        </div>
+        {/* Top bar — Toolbar */}
+        <Toolbar />
 
         {/* Main two-column area */}
         <div style={mainAreaStyle}>
@@ -146,10 +146,8 @@ export default function App() {
             <Whiteboard />
           </div>
 
-          {/* Right: LyricBank placeholder (Agent 4 builds this) */}
-          <div style={lyricBankPlaceholderStyle}>
-            Lyric Bank
-          </div>
+          {/* Right: LyricBank */}
+          <LyricBank />
         </div>
       </div>
 

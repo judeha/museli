@@ -1,0 +1,102 @@
+/* LyricBank panel */
+.panel {
+  width: 300px;
+  flex-shrink: 0;
+  height: 100%;
+  border-left: 1px solid #e0e0e0;
+  background-color: #fafafa;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* SearchBar */
+.searchBarContainer {
+  padding: 12px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  outline: none;
+  background: #fff;
+  color: #222;
+}
+
+.searchInput:focus {
+  border-color: #aaa;
+}
+
+.clearButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #888;
+  padding: 2px 4px;
+  border-radius: 3px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.clearButton:hover {
+  color: #333;
+  background: #ebebeb;
+}
+
+/* Token list */
+.tokenList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+/* LyricBankToken chip */
+.chip {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 16px;
+  padding: 6px 12px;
+  cursor: grab;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  user-select: none;
+}
+
+.chip:active {
+  cursor: grabbing;
+}
+
+.chipDragging {
+  opacity: 0.4;
+}
+
+.chipText {
+  line-height: 1.3;
+}
+
+.chipAttribution {
+  font-size: 0.75rem;
+  color: #999;
+  font-style: italic;
+}
+
+/* Empty state */
+.emptyState {
+  color: #999;
+  font-style: italic;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+}
