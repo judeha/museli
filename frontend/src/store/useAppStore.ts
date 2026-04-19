@@ -4,12 +4,10 @@ import type { LyricToken, WhiteboardLine } from '../types';
 
 export interface AppState {
   lyricBank: LyricToken[];
-  searchQuery: string;
   whiteboardLines: WhiteboardLine[];
   bgImage: string | null;
 
   addSongLyrics: (tokens: LyricToken[]) => void;
-  setSearchQuery: (q: string) => void;
   addTokenToNewLine: (token: LyricToken) => void;
   addTokenToLine: (token: LyricToken, lineId: string, afterTokenId: string | null) => void;
   moveToken: (tokenId: string, toLineId: string, afterTokenId: string | null) => void;
@@ -20,7 +18,6 @@ export interface AppState {
 
 export const useAppStore = create<AppState>((set, get) => ({
   lyricBank: [],
-  searchQuery: '',
   whiteboardLines: [],
   bgImage: null,
 
@@ -34,10 +31,6 @@ export const useAppStore = create<AppState>((set, get) => ({
       );
       return { lyricBank: [...state.lyricBank, ...newTokens] };
     });
-  },
-
-  setSearchQuery: (q: string) => {
-    set({ searchQuery: q });
   },
 
   addTokenToNewLine: (token: LyricToken) => {
@@ -147,9 +140,3 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 }));
 
-export const selectFilteredBank = (state: AppState): LyricToken[] =>
-  state.searchQuery.trim() === ''
-    ? state.lyricBank
-    : state.lyricBank.filter((t) =>
-        t.text.toLowerCase().includes(state.searchQuery.toLowerCase())
-      );
