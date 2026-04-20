@@ -3,6 +3,10 @@ __pycache__/
 *.pyc
 .env
 CLAUDE.MD
+CLAUDE.ME
+ARCHITECTURE.md
+AGENTS.MD
+PROPOSAL_AUDIO_MASHUP.md
 .claude/
 venv/
 .venv/
