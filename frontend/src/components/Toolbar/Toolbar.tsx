@@ -3,6 +3,7 @@ import { useAppStore } from '../../store/useAppStore';
 import UploadSongButton from '../UploadSong/UploadSongButton';
 import UploadSongModal from '../UploadSong/UploadSongModal';
 import SaveButton from './SaveButton';
+import RenderButton from './RenderButton';
 import styles from '../../styles/Toolbar.module.css';
 
 export default function Toolbar() {
@@ -27,6 +28,7 @@ export default function Toolbar() {
 
         <UploadSongButton onClick={() => setIsUploadModalOpen(true)} />
         <SaveButton />
+        <RenderButton />
 
         <button
           className={styles.button}

@@ -14,6 +14,7 @@ export interface AppState {
   deleteToken: (tokenId: string) => void;
   setBgImage: (url: string) => void;
   exportToTxt: () => void;
+  renderFromTxt: (text: string) => void;
 }
 
 export const useAppStore = create<AppState>((set, get) => ({
@@ -125,9 +126,10 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   exportToTxt: () => {
     const { whiteboardLines } = get();
+    // Each token: "text\tsongTitle\tartist", rows separated by blank lines
     const text = whiteboardLines
-      .map((line) => line.tokens.map((t) => t.text).join(' / '))
-      .join('\n');
+      .map((line) => line.tokens.map((t) => `${t.text}\t${t.songTitle}\t${t.artist}`).join('\n'))
+      .join('\n\n');
     const blob = new Blob([text], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -137,6 +139,35 @@ export const useAppStore = create<AppState>((set, get) => ({
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
+  },
+
+  renderFromTxt: (text: string) => {
+    const whiteboardLines: WhiteboardLine[] = [];
+    let currentTokens: LyricToken[] = [];
+
+    for (const raw of text.split('\n')) {
+      const line = raw.trimEnd();
+      if (line === '') {
+        if (currentTokens.length > 0) {
+          whiteboardLines.push({ id: uuidv4(), tokens: currentTokens });
+          currentTokens = [];
+        }
+      } else {
+        const parts = line.split('\t');
+        if (parts.length >= 3) {
+          currentTokens.push({
+            id: uuidv4(),
+            text: parts[0],
+            songTitle: parts[1],
+            artist: parts[2],
+          });
+        }
+      }
+    }
+    if (currentTokens.length > 0) {
+      whiteboardLines.push({ id: uuidv4(), tokens: currentTokens });
+    }
+    set({ whiteboardLines });
   },
 }));
 
